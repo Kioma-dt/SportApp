@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SportApp.Persistense.DependencyInjection
+namespace SportApp.Persistense
 {
     public static class DependencyInjection
     {
@@ -23,7 +23,7 @@ namespace SportApp.Persistense.DependencyInjection
                 DbContextOptions options)
         {
             services.AddPersistence()
-            .AddSingleton<SportDbContext>(
+            .AddSingleton(
                     new SportDbContext((DbContextOptions<SportDbContext>)options));
             return services;
         }

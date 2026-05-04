@@ -24,6 +24,13 @@ namespace SportApp.Persistense.FakeDB
             return await Task.Run(() => _teams);
         }
 
+        public Task<SportTeam?> GetByIdAsync(Guid id,
+            CancellationToken cancellationToken = default,
+            params Expression<Func<SportTeam, object>>[]? includesProperties)
+        {
+            return Task.Run(() => _teams.FirstOrDefault(t => t.Id == id));
+        }
+
         public Task AddAsync(SportTeam entity, CancellationToken cancellationToken = default)
         {
             throw new NotImplementedException();
@@ -35,11 +42,6 @@ namespace SportApp.Persistense.FakeDB
         }
 
         public Task<SportTeam?> FirstOrDefaultAsync(Expression<Func<SportTeam, bool>> filter, CancellationToken cancellationToken = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<SportTeam?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default, params Expression<Func<SportTeam, object>>[]? includesProperties)
         {
             throw new NotImplementedException();
         }
