@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:SportApp.UI.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:entity="clr-namespace:SportApp.Domain.Entities;assembly=SportApp.Domain"
+             xmlns:converters="clr-namespace:SportApp.UI.Converters"
+             x:DataType="viewmodel:SportTeamsViewModel"
+             x:Class="SportApp.UI.Pages.SportTeamsPage"
+             Title="SportTeamsPage"
+             x:Name="this">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:ScoreToColorConverter x:Key="ScoreToColorConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            EventName="Loaded"
+            Command="{Binding UpdateSportTeamsCommand}"
+            BindingContext="{Binding Source={x:Reference this}, Path=BindingContext}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto, Auto, *"
+          RowSpacing="10">
+
+        <Label Margin="30" 
+            FontSize="25"
+             Text="Select Sport Team: "
+            IsVisible="{Binding IsNotSelected}"/>
+
+        <Border Margin="10"
+         StrokeThickness="4"
+         Grid.Row="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="40,40,40,40"/>
+            </Border.StrokeShape>
+
+            <Picker x:Name="SportTeamsPicker"
+                 ItemsSource="{Binding SportTeams}"
+                 ItemDisplayBinding="{Binding Name}"
+                 SelectedItem="{Binding SelectedSportTeam}"
+                 FontSize="25"
+                 Margin="10">
+
+                <Picker.Behaviors>
+                    <toolkit:EventToCommandBehavior 
+                        EventName="SelectedIndexChanged"
+                        Command="{Binding UpdateMembersCommand}"
+                        BindingContext="{Binding Source={x:Reference this}, Path=BindingContext}"/>
+                </Picker.Behaviors>
+
+            </Picker>
+
+        </Border>
+
+        <Border Margin="10"
+             StrokeThickness="4"
+             Grid.Row="1">  
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10,10,10,10"/>
+            </Border.StrokeShape>
+
+            <Grid ColumnDefinitions="*, *"
+                  ColumnSpacing="10">
+
+                <Label Grid.Column="0"
+                       Text="{Binding SelectedSportTeam.Rating, StringFormat='Rating: {0:F2}'}"/>
+
+                <Label Grid.Column="1"
+                       Text="{Binding SelectedSportTeam.IsProfessional, StringFormat='Is professional: {0}'}"/>
+
+            </Grid>
+
+        </Border>
+
+        <CollectionView
+            ItemsSource="{Binding Members}"
+            Grid.Row="2"
+            Margin="10,0,10,0">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation ="Vertical" ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="entity:Member">
+
+                    <Border Margin="10,0,10,0"
+                            Stroke="{Binding Score, Converter={StaticResource ScoreToColorConverter}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10,10,10,10"/>
+                        </Border.StrokeShape>
+
+                        <Grid RowDefinitions="*,*,*, *"
+                              RowSpacing="5"
+                            Padding="10">       
+
+                           <Label Grid.Row ="0" 
+                                  Text="{Binding Name, StringFormat='Name = {0}'}" FontSize="20"/>
+
+                           <Label Grid.Row ="1" 
+                                Text="{Binding Score, StringFormat='Score = {0}'}" FontSize="20"/>
+                            
+                            <Label Grid.Row ="2" 
+                                    Text="{Binding Info.DateOfBirth, StringFormat='Birth = {0:dd.MM.yyyy}'}" FontSize="20"/>
+                            
+                            <Label Grid.Row ="3" 
+                                Text="{Binding Info.GamesPlayed, StringFormat='Games Played = {0}'}" FontSize="20"/>
+
+
+                        </Grid>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+
+    </Grid>
+</ContentPage>

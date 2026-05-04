@@ -16,5 +16,10 @@
         public bool IsProfessional { get; private set; }
         public double Rating { get; private set; }
         public  IReadOnlyList<Member> Members { get => _members.AsReadOnly();}
+
+        public void AddMember(Member member) 
+        {
+            _members.Add(member);
+        }
     }
 }

@@ -32,6 +32,13 @@ namespace SportApp.Persistense.FakeDB
             var data = _members.AsQueryable();
             return await data.Where(filter).ToListAsync();
         }
+        public List<Member> Members => _members; 
+
+        public async Task<IReadOnlyList<Member>> ListAllAsync(CancellationToken cancellationToken = default)
+        {
+            var data = _members.AsQueryable();
+            return await data.ToListAsync();
+        }
 
 
         public Task AddAsync(Member entity, CancellationToken cancellationToken = default)
@@ -50,11 +57,6 @@ namespace SportApp.Persistense.FakeDB
         }
 
         public Task<Member?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default, params Expression<Func<Member, object>>[]? includesProperties)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<IReadOnlyList<Member>> ListAllAsync(CancellationToken cancellationToken = default)
         {
             throw new NotImplementedException();
         }

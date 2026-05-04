@@ -1,4 +1,7 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using CommunityToolkit.Maui;
+using Microsoft.Extensions.Logging;
+using SportApp.Application;
+using SportApp.Persistense;
 
 namespace SportApp.UI
 {
@@ -9,11 +12,18 @@ namespace SportApp.UI
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkit()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+
+            builder.Services
+                .AddPersistence()
+                .AddApplication()
+                .RegisterPages()
+                .RegisterViewModels();
 
 #if DEBUG
     		builder.Logging.AddDebug();

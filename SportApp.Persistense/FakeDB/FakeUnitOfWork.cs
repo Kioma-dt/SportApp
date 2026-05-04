@@ -10,6 +10,8 @@
         {
             _sportTeamRepository = new FakeSportTeamRepository();
             _memberTeamRepository = new FakeMemberRepository();
+
+            _sportTeamRepository.AddMembers(_memberTeamRepository.Members);
         }
 
         public IRepository<SportTeam> SportTeamRepository => _sportTeamRepository;

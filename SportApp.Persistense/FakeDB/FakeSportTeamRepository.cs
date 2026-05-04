@@ -19,6 +19,21 @@ namespace SportApp.Persistense.FakeDB
             _teams.Add(sportTeam);
         }
 
+        public void AddMembers(List<Member> members)
+        {
+            foreach (var member in members)
+            {
+                if(member.SportTeamId == _teams[0].Id)
+                {
+                    _teams[0].AddMember(member);
+                }
+                else if (member.SportTeamId == _teams[1].Id)
+                {
+                    _teams[1].AddMember(member);
+                }
+            }
+        }
+
         public async Task<IReadOnlyList<SportTeam>> ListAllAsync(CancellationToken cancellationToken = default)
         {
             return await Task.Run(() => _teams);
