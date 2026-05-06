@@ -2,6 +2,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using SportApp.Persistense.Data;
 using SportApp.Persistense.FakeDB;
+using SportApp.Persistense.Repository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,16 +16,17 @@ namespace SportApp.Persistense
         public static IServiceCollection AddPersistence(this IServiceCollection
             services)
         {
-            services.AddSingleton<IUnitOfWork, FakeUnitOfWork>();
+            services.AddSingleton<IUnitOfWork, EfUnitOfWork>();
             return services;
         }
         public static IServiceCollection AddPersistence(
                 this IServiceCollection services,
-                DbContextOptions options)
+                DbContextOptions<SportDbContext> options)
         {
             services.AddPersistence()
-            .AddSingleton(
-                    new SportDbContext((DbContextOptions<SportDbContext>)options));
+                .AddDbContext<SportDbContext>(options 
+                    => options.UseMySql("server=localhost;database=sport_db;user=root;password=Kioma220;",
+                    new MySqlServerVersion(new Version(8, 0, 34))));
             return services;
         }
 
