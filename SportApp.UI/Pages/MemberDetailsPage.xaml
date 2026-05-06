@@ -17,6 +17,11 @@
             <Setter Property="VisualStateManager.VisualStateGroups">
                 <VisualStateGroupList>
                     <VisualStateGroup Name="CommonStates">
+                        <VisualState Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor" Value="White"/>
+                            </VisualState.Setters>
+                        </VisualState>
                         <VisualState Name="Disabled">
                             <VisualState.Setters>
                                 <Setter Property="TextColor" Value="#c7c3c3"/>
@@ -32,7 +37,11 @@
             <Setter Property="VisualStateManager.VisualStateGroups">
                 <VisualStateGroupList>
                     <VisualStateGroup Name="CommonStates">
-
+                        <VisualState Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor" Value="White"/>
+                            </VisualState.Setters>
+                        </VisualState>
                         <VisualState Name="Disabled">
                             <VisualState.Setters>
                                 <Setter Property="TextColor" Value="#c7c3c3"/>
@@ -44,6 +53,32 @@
             </Setter>
 
         </Style>
+        <Style x:Key="DisabledPickerStyle" TargetType="Picker">
+            <Setter Property="TextColor" Value="White"/>
+
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup Name="CommonStates">
+                        <VisualState Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor" Value="White"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState Name="Disabled">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor" Value="#c7c3c3"/>
+                            </VisualState.Setters>
+                        </VisualState>
+
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+
+        </Style>
+        <ResourceDictionary>
+            <converters:ScoreToColorConverter x:Key="ScoreToColorConverter"/>
+            <converters:IdToImageConverter x:Key="IdToImageConverter" />
+        </ResourceDictionary>
     </ContentPage.Resources>
 
 
@@ -69,12 +104,21 @@
                         Padding="0"
                     >
 
+
+                        <FlyoutBase.ContextFlyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem 
+                                    Text="Change Image"
+                                    Command="{Binding ChangeImageCommand}" /> 
+                            </MenuFlyout>
+                        </FlyoutBase.ContextFlyout>
+
                         <Image Aspect="AspectFill"
                            HeightRequest="160"
                            WidthRequest="160"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
-                           />
+                           Source="{Binding Member.Id, Converter={StaticResource IdToImageConverter}}"/>
                     </Border>
 
                 </Grid>
@@ -163,13 +207,14 @@
                           Padding="10"
                        Text="Team" />
                     <Picker Grid.Row="3"
-                          Grid.Column="1" 
+                          Grid.Column="1"
+                         Style="{StaticResource DisabledPickerStyle}"
                          x:Name="SportTeamsPicker"
                          ItemsSource="{Binding SportTeams}"
                          ItemDisplayBinding="{Binding Name}"
                          SelectedItem="{Binding SelectedSportTeam}"
                          FontSize="25"
-                         Margin="10"
+                         Margin="50"
                          BackgroundColor="Transparent"
                          IsEnabled="{Binding IsChangingMode}"/>
                 </Grid>

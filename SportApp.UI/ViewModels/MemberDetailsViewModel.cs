@@ -122,6 +122,27 @@ namespace SportApp.UI.ViewModels
             await GoBackCommand.ExecuteAsync(null);
         }
 
+        [RelayCommand]
+        public async Task ChangeImage()
+        {
+            var result = await FilePicker.Default.PickAsync(new PickOptions
+            {
+                PickerTitle = "Selct Image",
+                FileTypes = FilePickerFileType.Images
+            });
+
+            if (result != null)
+            {
+                string targetPath = ImageFilePathService.GetImagePath(Member.Id, Path.GetExtension(result.FileName));
+
+                using var stream = await result.OpenReadAsync();
+                using var fileStream = File.Create(targetPath);
+                await stream.CopyToAsync(fileStream);
+
+                OnPropertyChanged(nameof(Member));
+            }
+        }
+
         async Task GetSportTeams()
         {
             var sportTeams = await _mediator.Send(new GetAllSportTeamsRequest());
