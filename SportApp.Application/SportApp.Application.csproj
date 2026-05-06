@@ -16,9 +16,7 @@
 
   <ItemGroup>
     <Folder Include="Abstractions\" />
-    <Folder Include="MemberUseCaeses\Commands\" />
     <Folder Include="MemberUseCaeses\Queries\" />
-    <Folder Include="SportTeamUseCases\Commands\" />
   </ItemGroup>
 
 </Project>

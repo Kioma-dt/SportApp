@@ -31,7 +31,7 @@ namespace SportApp.Application
                     var member = new Member($"Member #{k++}",
                         Random.Shared.Next(10),
                         new MemberInfo(DateTime.Now.AddYears(-Random.Shared.Next(30)),
-                            Random.Shared.Next(50)));
+                            (uint)Random.Shared.Next(50)));
 
                     await unitOfWork.MemberRepository.AddAsync(member);
 

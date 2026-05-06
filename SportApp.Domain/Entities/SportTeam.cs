@@ -21,5 +21,20 @@
         {
             _members.Add(member);
         }
+
+        public void ChangeIsProffessional(bool isProffessional)
+        {
+            IsProfessional = isProffessional;
+        }
+
+        public void ChangeRating(double rating) 
+        {
+            if (rating < 0 || rating > 10)
+            {
+                return;
+            }
+
+            Rating = rating;
+        }
     }
 }
