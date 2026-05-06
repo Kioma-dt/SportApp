@@ -68,15 +68,15 @@ namespace SportApp.UI.ViewModels
             if (SelectedSportTeam is not null)
             {
                 var members = await _mediator.Send(new GetMembersOfSportTeamRequest(SelectedSportTeam.Id));
-                await MainThread.InvokeOnMainThreadAsync(() =>
-                {
+                //await MainThread.InvokeOnMainThreadAsync(() =>
+                //{
                     Members.Clear();
 
                     foreach (var member in members)
                     {
                         Members.Add(member);
                     }
-                });
+                //});
             }
             else
             {

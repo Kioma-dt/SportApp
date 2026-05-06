@@ -9,8 +9,50 @@
              x:Class="SportApp.UI.Pages.MemberDetailsPage"
              Title="MemberDetailsPage"
              x:Name="DetailsPage">
-    <Grid RowDefinitions="*,Auto">
-        <ScrollView>
+
+    <ContentPage.Resources>
+        <Style x:Key="DisabledEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="White"/>
+
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup Name="CommonStates">
+                        <VisualState Name="Disabled">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor" Value="#c7c3c3"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+        <Style x:Key="DisabledDatePickerStyle" TargetType="DatePicker">
+            <Setter Property="TextColor" Value="White"/>
+
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup Name="CommonStates">
+
+                        <VisualState Name="Disabled">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor" Value="#c7c3c3"/>
+                            </VisualState.Setters>
+                        </VisualState>
+
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+
+        </Style>
+    </ContentPage.Resources>
+
+
+    <Grid RowDefinitions="*,Auto,Auto"
+          ColumnDefinitions="*, *, *"
+          ColumnSpacing="10">
+        <ScrollView
+            Grid.Row="0"
+            Grid.ColumnSpan="3">
             <VerticalStackLayout Spacing="25">
                 <Grid ColumnDefinitions="*,Auto,*"
                     RowDefinitions="160,Auto">
@@ -36,30 +78,117 @@
 
                 </Grid>
 
-                <Label HorizontalOptions="Center"
-                    Text="{Binding Member.Name, StringFormat='{0}'}" FontSize="20"/>
+                <HorizontalStackLayout HorizontalOptions="Center">
+                    <Label Grid.Row="0"
+                        Grid.Column="0"
+                        FontSize="20"
+                        VerticalOptions="Center"
+                        Padding="10"
+                     Text="Member Name: " />
+                    <Entry Grid.Row="0"
+                        Grid.Column="1"
+                        Text="{Binding Name}" 
+                        FontSize="20"
+                        VerticalOptions="Center"
+                        Placeholder="Enter Member Name"
+                        IsEnabled="{Binding IsChangingMode}"
+                        Style="{StaticResource DisabledEntryStyle}"/>
+                </HorizontalStackLayout>
+
+               
 
                 <Grid RowDefinitions="*,*,*"
+                      ColumnDefinitions="Auto, *"
                       RowSpacing="5"
                     Padding="10">
 
-                    <Label Grid.Row ="0" 
-                            Text="{Binding Member.Score, StringFormat='Score = {0}'}" FontSize="20"/>
+                    <Label Grid.Row="0"
+                        Grid.Column="0"
+                        FontSize="25"
+                        VerticalOptions="Center"
+                        Padding="10"
+                     Text="Score" />    
+                    <Entry Grid.Row="0"
+                         Grid.Column="1"
+                         Text="{Binding Score}" 
+                         FontSize="25"
+                         VerticalOptions="Center"
+                         Margin="50"
+                         Placeholder="Enter Score" 
+                           IsEnabled="{Binding IsChangingMode}"
+                           Style="{StaticResource DisabledEntryStyle}"/>
 
-                        <Label Grid.Row ="1" 
-                               Text="{Binding Member.Info.DateOfBirth, StringFormat='Birth = {0:dd.MM.yyyy}'}" FontSize="20"/>
+                    <Label Grid.Row="1"
+                        Grid.Column="0"
+                        FontSize="25"
+                        VerticalOptions="Center"
+                        Padding="10"
+                     Text="Date Of Birth"/>         
+                    <DatePicker Grid.Row="1"
+                         x:Name="DateEntry" 
+                         Grid.Column="1"
+                         Format="d"
+                         FontSize="20"
+                         VerticalOptions="Center"
+                         Margin="70, 50, 50, 50"
+                         Scale="1.25"
+                         Date="{Binding DateOfBirth}"
+                         IsEnabled="{Binding IsChangingMode}"
+                         Style="{StaticResource DisabledDatePickerStyle}">
+                        <DatePicker.MinimumDate>01.01.1900</DatePicker.MinimumDate>
+                    </DatePicker>
 
-                        <Label Grid.Row ="2" 
-                            Text="{Binding Member.Info.GamesPlayed, StringFormat='Games Played = {0}'}" FontSize="20"/>
-
+                    <Label Grid.Row="2"
+                        Grid.Column="0"
+                        FontSize="25"
+                        VerticalOptions="Center"
+                        Padding="10"
+                     Text="Games Payed" />
+                    <Entry Grid.Row="2"
+                        Grid.Column="1"
+                         Text="{Binding GamesPalyed}" 
+                         FontSize="25"
+                         VerticalOptions="Center"
+                         Margin="50"
+                         Placeholder="Enter Games Played" 
+                         IsEnabled="{Binding IsChangingMode}"
+                           Style="{StaticResource DisabledEntryStyle}"/>
                 </Grid>
             </VerticalStackLayout>
         </ScrollView>
 
-        <Button Grid.Row="1" 
+        <Label Grid.Row="1"
+                   Grid.ColumnSpan="3"
+                    Text="{Binding Error}" 
+                    TextColor="Red"
+                   HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                   FontSize="30"
+                   Margin="10"
+                   IsVisible="{Binding IsError}" />
+
+        <Button Grid.Row="2" 
+            Grid.Column="0"
             Text="Go Back"
             FontSize="20"
             Command="{Binding GoBackCommand}"
+            IsEnabled="{Binding IsNotChangingMode}"
+            Margin="10,10,10,4"/>
+
+        <Button Grid.Row="2" 
+            Grid.Column="1"
+            Text="Change"
+            FontSize="20"
+            Command="{Binding StartChangingCommand}"
+            IsEnabled="{Binding IsNotChangingMode}"
+            Margin="10,10,10,4"/>
+
+        <Button Grid.Row="2" 
+            Grid.Column="2"
+            Text="Save Changes"
+            FontSize="20"
+            Command="{Binding SaveChangesCommand}"
+            IsEnabled="{Binding IsChangingMode}"
             Margin="10,10,10,4"/>
     </Grid>
 </ContentPage>

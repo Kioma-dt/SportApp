@@ -8,5 +8,7 @@ public partial class MemberDetailsPage : ContentPage
 	{
 		InitializeComponent();
 		BindingContext = viewModel;
-	}
+
+        DateEntry.MaximumDate = DateTime.Today;
+    }
 }
