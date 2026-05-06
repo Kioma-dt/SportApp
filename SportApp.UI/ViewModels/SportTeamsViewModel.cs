@@ -20,7 +20,7 @@ namespace SportApp.UI.ViewModels
         public ObservableCollection<Member> Members { get; set; } = new();
 
         [ObservableProperty]
-        public partial SportTeam SelectedSportTeam {  get; set; }
+        public partial SportTeam? SelectedSportTeam {  get; set; }
 
         [ObservableProperty]
         public partial bool IsNotSelected { get; set; } = true;
@@ -37,6 +37,9 @@ namespace SportApp.UI.ViewModels
 
         [RelayCommand]
         public async Task ShowMemberDetails(Member member) => await GoToMemberDetailsPage(member);
+
+        [RelayCommand]
+        public async Task CreateSportTeam() => await GoToCreateSportTeamPage();
 
 
         public async Task GetSportTeams()
@@ -68,10 +71,18 @@ namespace SportApp.UI.ViewModels
                     }
                 });
             }
+            else
+            {
+                Members.Clear();
+            }
         }
 
         public async Task GoToMemberDetailsPage(Member member)
         {
+            SelectedSportTeam = null;
+            await UpdateMembersCommand.ExecuteAsync(null);
+            IsNotSelected = true;
+
             IDictionary<string, object> parameters =
                 new Dictionary<string, object>()
                 {
@@ -79,6 +90,15 @@ namespace SportApp.UI.ViewModels
                 };
 
             await Shell.Current.GoToAsync(nameof(MemberDetailsPage), parameters);
+        }
+
+        public async Task GoToCreateSportTeamPage()
+        {
+            SelectedSportTeam = null;
+            await UpdateMembersCommand.ExecuteAsync(null);
+            IsNotSelected = true;
+
+            await Shell.Current.GoToAsync(nameof(CreateSportTeamPage));
         }
     }
 }

@@ -10,6 +10,10 @@ namespace SportApp.UI
 
             Routing.RegisterRoute(nameof(MemberDetailsPage),
                 typeof(MemberDetailsPage));
+            Routing.RegisterRoute(nameof(CreateSportTeamPage),
+                typeof(CreateSportTeamPage));
+            Routing.RegisterRoute(nameof(CreateMemberPage),
+                typeof(CreateMemberPage));
         }
     }
 }
