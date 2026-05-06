@@ -13,7 +13,7 @@ namespace SportApp.Application.MemberUseCaeses.Commands
         Guid? SportTeamId)
     : IRequest<Member>;
 
-    public class CreateSportTeamCommandHandler(IUnitOfWork unitOfWork)
+    public class CreateMemberCommandHandler(IUnitOfWork unitOfWork)
        : IRequestHandler<CreateMemberCommand, Member>
     {
         public async Task<Member> Handle(CreateMemberCommand request,

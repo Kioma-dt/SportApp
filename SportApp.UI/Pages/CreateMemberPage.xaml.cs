@@ -9,5 +9,7 @@ public partial class CreateMemberPage : ContentPage
 		InitializeComponent();
 
 		BindingContext = viewModel;
-	}
+
+        DateEntry.MaximumDate = DateTime.Today;
+    }
 }

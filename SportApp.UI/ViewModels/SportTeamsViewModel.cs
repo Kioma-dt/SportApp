@@ -13,6 +13,7 @@ namespace SportApp.UI.ViewModels
         public SportTeamsViewModel(IMediator mediator)
         {
             _mediator = mediator;
+            IsSelected = false;
         }
 
         public ObservableCollection<SportTeam> SportTeams { get; set; } = new();
@@ -23,7 +24,10 @@ namespace SportApp.UI.ViewModels
         public partial SportTeam? SelectedSportTeam {  get; set; }
 
         [ObservableProperty]
-        public partial bool IsNotSelected { get; set; } = true;
+        [NotifyPropertyChangedFor(nameof(IsNotSelected))]
+        public partial bool IsSelected { get; set; }
+
+        public bool IsNotSelected  => !IsSelected;
 
         [RelayCommand]
         public async Task UpdateSportTeams() => await GetSportTeams();
@@ -31,7 +35,7 @@ namespace SportApp.UI.ViewModels
         [RelayCommand]
         public async Task UpdateMembers()
         {
-            IsNotSelected = false;
+            IsSelected = true;
             await GetSportTeamMembers();
         }
 
@@ -40,6 +44,9 @@ namespace SportApp.UI.ViewModels
 
         [RelayCommand]
         public async Task CreateSportTeam() => await GoToCreateSportTeamPage();
+
+        [RelayCommand]
+        public async Task AddMember() => await GoToCreateMemberPage();
 
 
         public async Task GetSportTeams()
@@ -81,7 +88,7 @@ namespace SportApp.UI.ViewModels
         {
             SelectedSportTeam = null;
             await UpdateMembersCommand.ExecuteAsync(null);
-            IsNotSelected = true;
+            IsSelected = false;
 
             IDictionary<string, object> parameters =
                 new Dictionary<string, object>()
@@ -96,9 +103,30 @@ namespace SportApp.UI.ViewModels
         {
             SelectedSportTeam = null;
             await UpdateMembersCommand.ExecuteAsync(null);
-            IsNotSelected = true;
+            IsSelected = false;
 
             await Shell.Current.GoToAsync(nameof(CreateSportTeamPage));
+        }
+
+        public async Task GoToCreateMemberPage()
+        {
+            if (SelectedSportTeam is not null)
+            {
+                
+
+                IDictionary<string, object> parameters =
+                   new Dictionary<string, object>()
+                   {
+                      { "SportTeamId", SelectedSportTeam.Id }
+                   };
+
+                SelectedSportTeam = null;
+                await UpdateMembersCommand.ExecuteAsync(null);
+                IsSelected = false;
+
+                await Shell.Current.GoToAsync(nameof(CreateMemberPage), parameters);
+            }
+           
         }
     }
 }

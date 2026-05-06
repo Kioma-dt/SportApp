@@ -19,7 +19,7 @@ namespace SportApp.UI.ViewModels
         public partial bool IsProfessional { get; set; } = true;
 
         [ObservableProperty]
-        public partial string Rating { get; set; }
+        public partial string? Rating { get; set; }
 
         [ObservableProperty]
         public partial string? Error { get; set; } = null;
@@ -46,7 +46,7 @@ namespace SportApp.UI.ViewModels
 
                 var isProfessonal = IsProfessional;
 
-                var rating = double.Parse(Rating);
+                var rating = double.Parse(Rating ?? String.Empty);
 
                 if (rating < 0 || rating > 10)
                 {
@@ -68,7 +68,7 @@ namespace SportApp.UI.ViewModels
         [RelayCommand]
         public async Task GoBackAsync()
         {
-            Shell.Current?.GoToAsync("..");
+            await Shell.Current?.GoToAsync("..");
         }
     }
 }

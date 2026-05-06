@@ -68,10 +68,20 @@
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="10,10,10,10"/>
             </Border.StrokeShape>
+           
 
             <Grid ColumnDefinitions="*, *"
                   ColumnSpacing="10">
 
+                <FlyoutBase.ContextFlyout>
+                    <MenuFlyout>
+                        <MenuFlyoutItem 
+                            Text="Add Member"
+                            Command="{Binding AddMemberCommand}" />
+                    </MenuFlyout>
+                </FlyoutBase.ContextFlyout>
+                
+                
                 <Label Grid.Column="0"
                        Text="{Binding SelectedSportTeam.Rating, StringFormat='Rating: {0:F2}'}"
                        FontSize="20"
@@ -120,7 +130,7 @@
                             Padding="10">
 
                             <Label Grid.Column = "1" 
-                                  Text="{Binding Name, StringFormat='Name = {0}'}" FontSize="20"/>
+                                  Text="{Binding Name, StringFormat='{0}'}" FontSize="20"/>
 
                         </Grid>
                     </Border>
