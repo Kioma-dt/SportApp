@@ -21,12 +21,11 @@ namespace SportApp.Persistense
         }
         public static IServiceCollection AddPersistence(
                 this IServiceCollection services,
-                DbContextOptions<SportDbContext> options)
+                DbContextOptions options)
         {
             services.AddPersistence()
-                .AddDbContext<SportDbContext>(options 
-                    => options.UseMySql("server=localhost;database=sport_db;user=root;password=Kioma220;",
-                    new MySqlServerVersion(new Version(8, 0, 34))));
+            .AddSingleton(
+                    new SportDbContext((DbContextOptions<SportDbContext>)options));
             return services;
         }
 

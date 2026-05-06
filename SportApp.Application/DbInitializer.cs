@@ -9,8 +9,8 @@ namespace SportApp.Application
         {
             var unitOfWork = services.GetRequiredService<IUnitOfWork>();
 
-            //await unitOfWork.DeleteDataBaseAsync();
-            //await unitOfWork.CreateDataBaseAsync();
+            await unitOfWork.DeleteDataBaseAsync();
+            await unitOfWork.CreateDataBaseAsync();
 
             var sportTeam = new SportTeam("GazMyas", true, 10);
             sportTeam.Id = new Guid("00000000-0000-0000-0000-000000000001");

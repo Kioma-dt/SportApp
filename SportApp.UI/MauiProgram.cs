@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using SportApp.Application;
 using SportApp.Persistense;
 using SportApp.Persistense.Data;
+using System;
 using System.Reflection;
 
 namespace SportApp.UI
@@ -29,16 +30,20 @@ namespace SportApp.UI
             using var stream = a.GetManifestResourceStream(settingsStream);
             builder.Configuration.AddJsonStream(stream);
 
-            var optionsBuilder = new DbContextOptionsBuilder<SportDbContext>();
-            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-            optionsBuilder.UseMySql(
-                 connectionString,
-                 new MySqlServerVersion(new Version(8, 0, 34))
-             );
+            var connStr = builder.Configuration
+                    .GetConnectionString("SqliteConnection");
+
+            string dataDirectory = FileSystem.Current.AppDataDirectory + "/";
+            connStr = String.Format(connStr, dataDirectory);
+
+
+            var options = new DbContextOptionsBuilder<SportDbContext>()
+                .UseSqlite(connStr)
+                .Options;
 
             builder.Services
                 .AddApplication()
-                .AddPersistence(optionsBuilder.Options)                
+                .AddPersistence(options)                
                 .RegisterPages()
                 .RegisterViewModels();
 
