@@ -28,25 +28,20 @@
           RowSpacing="10">
 
         <Label Grid.ColumnSpan="2"
-            Margin="30" 
+            Margin="30,20,10,10" 
             FontSize="25"
              Text="Select Sport Team: "
             IsVisible="{Binding IsNotSelected}"/>
 
-        <Border Grid.Column="0"
-            Margin="10"
-         StrokeThickness="4"
-         Grid.Row="0">
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="40,40,40,40"/>
-            </Border.StrokeShape>
+  
 
-            <Picker x:Name="SportTeamsPicker"
+        <Picker x:Name="SportTeamsPicker"
                  ItemsSource="{Binding SportTeams}"
                  ItemDisplayBinding="{Binding Name}"
                  SelectedItem="{Binding SelectedSportTeam}"
                  FontSize="25"
-                 Margin="10">
+                 Margin="10"
+                 BackgroundColor="Transparent">
 
                 <Picker.Behaviors>
                     <toolkit:EventToCommandBehavior 
@@ -55,13 +50,15 @@
                         BindingContext="{Binding Source={x:Reference this}, Path=BindingContext}"/>
                 </Picker.Behaviors>
 
-            </Picker>
+        </Picker>
 
-        </Border>
+
 
         <Button Grid.Row="0"
                 Grid.Column="1"
             Text="Create New Sport Team"
+                FontSize="25"
+                Margin="10"
                 Command="{Binding CreateSportTeamCommand}"/>
 
         <Border Grid.ColumnSpan="2"
@@ -76,10 +73,16 @@
                   ColumnSpacing="10">
 
                 <Label Grid.Column="0"
-                       Text="{Binding SelectedSportTeam.Rating, StringFormat='Rating: {0:F2}'}"/>
+                       Text="{Binding SelectedSportTeam.Rating, StringFormat='Rating: {0:F2}'}"
+                       FontSize="20"
+                       HorizontalOptions="Center"
+                       Padding="10"/>
 
                 <Label Grid.Column="1"
-                       Text="{Binding SelectedSportTeam.IsProfessional, StringFormat='Is professional: {0}'}"/>
+                       Text="{Binding SelectedSportTeam.IsProfessional, StringFormat='Is professional: {0}'}"
+                       FontSize="20"
+                       HorizontalOptions="Center"
+                       Padding="10"/>
 
             </Grid>
 

@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using SportApp.Application.SportTeamUseCases;
 using SportApp.Application.Exceptions;
 using SportApp.Application.SportTeamUseCases.Commands;
+using Microsoft.Maui.Graphics.Text;
 
 namespace SportApp.UI.ViewModels
 {
@@ -18,7 +19,7 @@ namespace SportApp.UI.ViewModels
         public partial bool IsProfessional { get; set; } = true;
 
         [ObservableProperty]
-        public partial double Rating { get; set; }
+        public partial string Rating { get; set; }
 
         [ObservableProperty]
         public partial string? Error { get; set; } = null;
@@ -45,7 +46,7 @@ namespace SportApp.UI.ViewModels
 
                 var isProfessonal = IsProfessional;
 
-                var rating = Rating;
+                var rating = double.Parse(Rating);
 
                 if (rating < 0 || rating > 10)
                 {
