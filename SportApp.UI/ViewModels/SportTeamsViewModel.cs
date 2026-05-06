@@ -77,6 +77,7 @@ namespace SportApp.UI.ViewModels
                         Members.Add(member);
                     }
                 });
+                Members = new ObservableCollection<Member>(Members);
                 OnPropertyChanged(nameof(Members));
             }
             else
