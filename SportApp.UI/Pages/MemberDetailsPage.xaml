@@ -49,11 +49,11 @@
 
 
     <Grid RowDefinitions="*,Auto,Auto"
-          ColumnDefinitions="*, *, *"
+          ColumnDefinitions="*, *, *, *"
           ColumnSpacing="10">
         <ScrollView
             Grid.Row="0"
-            Grid.ColumnSpan="3">
+            Grid.ColumnSpan="4">
             <VerticalStackLayout Spacing="25">
                 <Grid ColumnDefinitions="*,Auto,*"
                     RowDefinitions="160,Auto">
@@ -208,6 +208,14 @@
             FontSize="20"
             Command="{Binding SaveChangesCommand}"
             IsEnabled="{Binding IsChangingMode}"
+            Margin="10,10,10,4"/>
+
+        <Button Grid.Row="2" 
+            Grid.Column="3"
+            Text="Delete"
+            FontSize="20"
+            Command="{Binding DeleteMemberCommand}"
+            IsEnabled="{Binding IsNotChangingMode}"
             Margin="10,10,10,4"/>
     </Grid>
 </ContentPage>

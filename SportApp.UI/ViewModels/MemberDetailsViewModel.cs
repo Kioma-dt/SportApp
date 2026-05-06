@@ -100,6 +100,7 @@ namespace SportApp.UI.ViewModels
             }
         }
 
+
         [RelayCommand]
         public void StartChanging()
         {
@@ -111,6 +112,14 @@ namespace SportApp.UI.ViewModels
         async Task GoBackAsync()
         {
             Shell.Current?.GoToAsync("..");
+        }
+
+        [RelayCommand]
+        public async Task DeleteMember()
+        {
+            await _mediator.Send(new DeleteMemberCommand(Member.Id));
+
+            await GoBackCommand.ExecuteAsync(null);
         }
 
         async Task GetSportTeams()
