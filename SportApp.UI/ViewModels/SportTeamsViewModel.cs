@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SportApp.Application.SportTeamUseCases.Queries;
+using SportApp.UI.Pages;
 using System.Collections.ObjectModel;
 
 namespace SportApp.UI.ViewModels
@@ -34,6 +35,9 @@ namespace SportApp.UI.ViewModels
             await GetSportTeamMembers();
         }
 
+        [RelayCommand]
+        public async Task ShowMemberDetails(Member member) => await GoToMemberDetailsPage(member);
+
 
         public async Task GetSportTeams()
         {
@@ -51,16 +55,30 @@ namespace SportApp.UI.ViewModels
 
         public async Task GetSportTeamMembers()
         {
-            var members = await _mediator.Send(new GetMembersOfSportTeamRequest(SelectedSportTeam.Id));
-            await MainThread.InvokeOnMainThreadAsync(() =>
+            if (SelectedSportTeam is not null)
             {
-                Members.Clear();
-
-                foreach (var member in members)
+                var members = await _mediator.Send(new GetMembersOfSportTeamRequest(SelectedSportTeam.Id));
+                await MainThread.InvokeOnMainThreadAsync(() =>
                 {
-                    Members.Add(member);
-                }
-            });
+                    Members.Clear();
+
+                    foreach (var member in members)
+                    {
+                        Members.Add(member);
+                    }
+                });
+            }
+        }
+
+        public async Task GoToMemberDetailsPage(Member member)
+        {
+            IDictionary<string, object> parameters =
+                new Dictionary<string, object>()
+                {
+                { "Member", member }
+                };
+
+            await Shell.Current.GoToAsync(nameof(MemberDetailsPage), parameters);
         }
     }
 }

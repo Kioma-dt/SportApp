@@ -7,13 +7,15 @@ namespace SportApp.UI
     {
         public static IServiceCollection RegisterPages(this IServiceCollection services)
         {
-            services.AddTransient<SportTeamsPage>();
+            services.AddSingleton<SportTeamsPage>()
+                .AddTransient<MemberDetailsPage>();
             return services;
         }
 
         public static IServiceCollection RegisterViewModels(this IServiceCollection services)
         {
-            services.AddTransient<SportTeamsViewModel>();
+            services.AddSingleton<SportTeamsViewModel>()
+                .AddTransient<MemberDetailsViewModel>();
             return services;
         }
 

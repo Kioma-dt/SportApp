@@ -94,22 +94,20 @@
                             <RoundRectangle CornerRadius="10,10,10,10"/>
                         </Border.StrokeShape>
 
-                        <Grid RowDefinitions="*,*,*, *"
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding 
+                                                            Source={RelativeSource 
+                                                                AncestorType={x:Type viewmodel:SportTeamsViewModel}},
+                                                            Path=ShowMemberDetailsCommand}"
+                                                            CommandParameter="{Binding}"/>
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="Auto,*"
                               RowSpacing="5"
-                            Padding="10">       
+                            Padding="10">
 
-                           <Label Grid.Row ="0" 
+                            <Label Grid.Column = "1" 
                                   Text="{Binding Name, StringFormat='Name = {0}'}" FontSize="20"/>
-
-                           <Label Grid.Row ="1" 
-                                Text="{Binding Score, StringFormat='Score = {0}'}" FontSize="20"/>
-                            
-                            <Label Grid.Row ="2" 
-                                    Text="{Binding Info.DateOfBirth, StringFormat='Birth = {0:dd.MM.yyyy}'}" FontSize="20"/>
-                            
-                            <Label Grid.Row ="3" 
-                                Text="{Binding Info.GamesPlayed, StringFormat='Games Played = {0}'}" FontSize="20"/>
-
 
                         </Grid>
                     </Border>
