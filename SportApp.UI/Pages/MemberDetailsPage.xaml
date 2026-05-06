@@ -47,6 +47,7 @@
     </ContentPage.Resources>
 
 
+
     <Grid RowDefinitions="*,Auto,Auto"
           ColumnDefinitions="*, *, *"
           ColumnSpacing="10">
@@ -97,7 +98,7 @@
 
                
 
-                <Grid RowDefinitions="*,*,*"
+                <Grid RowDefinitions="*,*,*, *"
                       ColumnDefinitions="Auto, *"
                       RowSpacing="5"
                     Padding="10">
@@ -153,6 +154,24 @@
                          Placeholder="Enter Games Played" 
                          IsEnabled="{Binding IsChangingMode}"
                            Style="{StaticResource DisabledEntryStyle}"/>
+
+
+                    <Label Grid.Row="3"
+                          Grid.Column="0"
+                          FontSize="25"
+                          VerticalOptions="Center"
+                          Padding="10"
+                       Text="Team" />
+                    <Picker Grid.Row="3"
+                          Grid.Column="1" 
+                         x:Name="SportTeamsPicker"
+                         ItemsSource="{Binding SportTeams}"
+                         ItemDisplayBinding="{Binding Name}"
+                         SelectedItem="{Binding SelectedSportTeam}"
+                         FontSize="25"
+                         Margin="10"
+                         BackgroundColor="Transparent"
+                         IsEnabled="{Binding IsChangingMode}"/>
                 </Grid>
             </VerticalStackLayout>
         </ScrollView>

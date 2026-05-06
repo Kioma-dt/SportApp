@@ -86,15 +86,16 @@ namespace SportApp.UI.ViewModels
 
         public async Task GoToMemberDetailsPage(Member member)
         {
-            SelectedSportTeam = null;
-            await UpdateMembersCommand.ExecuteAsync(null);
-            IsSelected = false;
-
+            member.AddToSportTeam(SelectedSportTeam.Id);
             IDictionary<string, object> parameters =
                 new Dictionary<string, object>()
                 {
-                { "Member", member }
+                    { "Member", member },
                 };
+
+            SelectedSportTeam = null;
+            await UpdateMembersCommand.ExecuteAsync(null);
+            IsSelected = false;
 
             await Shell.Current.GoToAsync(nameof(MemberDetailsPage), parameters);
         }

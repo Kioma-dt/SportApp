@@ -16,6 +16,9 @@ namespace SportApp.UI.ViewModels
         public partial Member Member { get; set; }
 
         [ObservableProperty]
+        public partial Guid? SportTeamId { get; set; }
+
+        [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsNotChangingMode))]
         public partial bool IsChangingMode { get; set; }
 
@@ -39,16 +42,18 @@ namespace SportApp.UI.ViewModels
         [ObservableProperty]
         public partial bool IsError { get; set; } = false;
 
+        public ObservableCollection<SportTeam> SportTeams { get; set; } = new();
+
+        [ObservableProperty]
+        public partial SportTeam? SelectedSportTeam { get; set; }
+
+
+
         public MemberDetailsViewModel(IMediator mediator)
         {
             _mediator = mediator;
 
             IsChangingMode = false;
-
-            //Name = Member?.Name;
-            //Score = Member?.Score.ToString() ?? String.Empty;
-            //DateOfBirth = Member?.Info?.DateOfBirth ?? DateTime.Today;
-            //GamesPalyed = Member?.Info?.GamesPlayed.ToString() ?? String.Empty;
         }
 
         [RelayCommand]
@@ -80,6 +85,12 @@ namespace SportApp.UI.ViewModels
                     dateOfBirth,
                     gamesPlayed));
 
+                if (SelectedSportTeam is not null && SelectedSportTeam.Id != SportTeamId.Value)
+                {
+                    await _mediator.Send(new AddMemberToSportTeamCommand(Member.Id, SelectedSportTeam.Id));
+                    SportTeamId = SelectedSportTeam.Id;
+                }
+
                 IsChangingMode = false;
             }
             catch (FormatException ex)
@@ -102,8 +113,22 @@ namespace SportApp.UI.ViewModels
             Shell.Current?.GoToAsync("..");
         }
 
+        async Task GetSportTeams()
+        {
+            var sportTeams = await _mediator.Send(new GetAllSportTeamsRequest());
+            await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                SportTeams.Clear();
 
-        partial void OnMemberChanged(Member value)
+                foreach (var sportTeam in sportTeams)
+                {
+                    SportTeams.Add(sportTeam);
+                }
+            });
+        }
+
+
+        async partial void OnMemberChanged(Member value)
         {
             if (value == null)
                 return;
@@ -112,6 +137,14 @@ namespace SportApp.UI.ViewModels
             Score = value.Score.ToString();
             DateOfBirth = value.Info?.DateOfBirth ?? DateTime.Today;
             GamesPalyed = value.Info?.GamesPlayed.ToString() ?? string.Empty;
+            SportTeamId = value.SportTeamId;
+
+            await GetSportTeams();
+
+            if (SportTeamId is not null)
+            {
+                SelectedSportTeam = SportTeams.FirstOrDefault(x => x.Id == SportTeamId.Value);
+            }
         }
     }
 }
